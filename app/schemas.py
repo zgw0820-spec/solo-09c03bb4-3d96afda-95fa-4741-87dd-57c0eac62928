@@ -98,5 +98,21 @@ class ShardStatus(BaseModel):
     received_at: str
 
 
+class DiagnosisRequest(BaseModel):
+    """POST 版间歇漏测诊断的请求体（路径/查询参数版之外的等价入口）。"""
+
+    shard: int = Field(..., ge=0)
+    path: str | None = Field(default=None, min_length=1)
+    # 常见的文件字段别名，二选一即可。
+    file: str | None = Field(default=None, min_length=1)
+    file_path: str | None = Field(default=None, min_length=1)
+
+    def resolved_path(self) -> str:
+        p = self.path or self.file or self.file_path
+        if not p:
+            raise ValueError("必须提供 path（或 file/file_path）")
+        return p
+
+
 ReportUploadRequest.model_rebuild()
 BuildStatus.model_rebuild()

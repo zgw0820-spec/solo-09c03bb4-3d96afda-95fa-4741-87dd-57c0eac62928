@@ -1,0 +1,11 @@
+{
+  "build_id": "flaky-demo-001",
+  "expected_shards": 2,
+  "files": [
+    {
+      "path": "src/flaky.py",
+      "executable_lines": [1, 2, 3, 4, 5, 6, 7, 8],
+      "branches": [[3, 4], [3, 5], [6, 7], [7, 8]]
+    }
+  ]
+}
